@@ -2787,6 +2787,308 @@
       ]
     },
     {
+      "Name": "FLATOOHTCHI",
+      "Id": 4700,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        16
+      ],
+      "MouthPos": [
+        0,
+        24
+      ]
+    },
+    {
+      "Name": "ZATCHI",
+      "Id": 4701,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        15
+      ],
+      "MouthPos": [
+        0,
+        23
+      ]
+    },
+    {
+      "Name": "CARBUCLUTCHI",
+      "Id": 4703,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -1,
+        22
+      ],
+      "MouthPos": [
+        0,
+        22
+      ]
+    },
+    {
+      "Name": "T-RETCHI",
+      "Id": 4704,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -2,
+        12
+      ],
+      "MouthPos": [
+        0,
+        14
+      ]
+    },
+    {
+      "Name": "PLATYPUTCHI",
+      "Id": 4705,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -2,
+        8
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "PLESIOTCHI",
+      "Id": 4706,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        5
+      ],
+      "MouthPos": [
+        0,
+        9
+      ]
+    },
+    {
+      "Name": "AMMONOTCHI",
+      "Id": 4707,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -1,
+        34
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "PHOENITCHI",
+      "Id": 4708,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        19
+      ],
+      "MouthPos": [
+        0,
+        19
+      ]
+    },
+    {
+      "Name": "GRIFFINTCHI",
+      "Id": 4709,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        13
+      ],
+      "MouthPos": [
+        0,
+        15
+      ]
+    },
+    {
+      "Name": "PTETCHI",
+      "Id": 4710,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        13
+      ],
+      "MouthPos": [
+        0,
+        13
+      ]
+    },
+    {
+      "Name": "KOKOKONCHI",
+      "Id": 4711,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        11
+      ],
+      "MouthPos": [
+        0,
+        12
+      ]
+    },
+    {
+      "Name": "QILINTCHI",
+      "Id": 4712,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        12
+      ],
+      "MouthPos": [
+        0,
+        12
+      ]
+    },
+    {
+      "Name": "LUVKAPPATCHI",
+      "Id": 4713,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        12
+      ],
+      "MouthPos": [
+        0,
+        13
+      ]
+    },
+    {
+      "Name": "KOALABUTCHI",
+      "Id": 4714,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -1,
+        18
+      ],
+      "MouthPos": [
+        0,
+        17
+      ]
+    },
+    {
+      "Name": "GORIMATCHI",
+      "Id": 4716,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        17
+      ],
+      "MouthPos": [
+        0,
+        20
+      ]
+    },
+    {
+      "Name": "MOTHMOTHTCHI",
+      "Id": 4717,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        14
+      ],
+      "MouthPos": [
+        0,
+        23
+      ]
+    },
+    {
+      "Name": "YUKITYTCHI",
+      "Id": 4718,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        6
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "SHYKUTCHI",
+      "Id": 4721,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        12
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "FALCOTCHI",
+      "Id": 4808,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        0,
+        13
+      ],
+      "MouthPos": [
+        0,
+        15
+      ]
+    },
+    {
+      "Name": "CAMELITCHI",
+      "Id": 4809,
+      "Stage": 5,
+      "IsJade": false,
+      "IsExternal": true,
+      "EyePos": [
+        -1,
+        16
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
       "Name": "MEERTCHI",
       "Id": 60100,
       "Stage": 5,
