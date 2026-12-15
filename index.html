@@ -268,6 +268,7 @@ header { padding: 4px 0 18px; }
 .biomes .mood-label { padding-top: 0; }
 .pick-card { padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .pick-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; }
 .pick-title { margin: 0; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .ftoggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; font-size: 13px; border: 1px solid transparent; border-radius: 999px; background: var(--bg-2); cursor: pointer; }
 .ftoggle:hover, .ftoggle[aria-expanded="true"] { border-color: var(--accent); }
@@ -621,7 +622,7 @@ const getCharType = c => CHAR_TYPES[c.Name.toUpperCase()] || 'other';
 
 const HISTORY_SHOWN = 18;
 const HISTORY_STORED = 100;
-const APP_VERSION = 'v5.1';          // bump when you ship a change
+const APP_VERSION = 'v5.2';          // bump when you ship a change
 const APP_UPDATED = '15 Dec 2026';    // and update the date here
 const STORAGE_KEY = 'tamapara-history-v1';
 const FAV_KEY = 'tamapara-favorites-v1';
@@ -911,7 +912,8 @@ function start(data, palettes, sprites) {
     search: { body: '', eyes: '' },   // text typed into each picker's search box
     mood: new Set(),           // eye style filters in use: cute, tough, sad, small (none = show all)
     stars: new Set(),          // body care-level filters in use: 4 (top care) down to 1 (6+ care mistakes)
-    types: new Set(),          // body type filters in use: mammal, bird, insect, reptile, aqua, other
+    types: new Set(),          // body type filters in use: mammal, bird, insect, reptile, aqua, space, human, other
+    auto: (() => { try { return Object.assign({ body: false, eyes: false }, JSON.parse(localStorage.getItem('tamapara-automatch-v1'))); } catch (e) { return { body: false, eyes: false }; } })(),   // auto match: body = picking a body also picks its eyes, eyes = picking eyes also picks its body
     flash: '',                 // short confirmation shown in the Favorites tab
     memories: [],              // { id, bodyId, eyesId, colorName, nickname, dob, death, diary: [{id,date,text}], canvas }
     memOpen: new Set(),        // ids of memories whose diary is expanded
@@ -1035,6 +1037,13 @@ function start(data, palettes, sprites) {
     return eyesBase(c) && (state.mood.size === 0 || eyesTags(c).some(m => state.mood.has(m)));
   }
   let bodiesList = [], eyesList = [];
+  function saveAuto() { try { localStorage.setItem('tamapara-automatch-v1', JSON.stringify(state.auto)); } catch (e) { /* ignore */ } }
+  // When auto match is on for a card, whatever is picked there is copied to the other card too (if that card can show it).
+  function applyAutoMatch(key) {
+    if (!state.auto[key]) return;
+    if (key === 'body' && state.body && eyesList.some(c => c.Id === state.body.Id)) state.eyes = state.body;
+    if (key === 'eyes' && state.eyes && bodiesList.some(c => c.Id === state.eyes.Id)) state.body = state.eyes;
+  }
   function refreshLists() {
     const base = chars.filter(charaFilter);
     bodiesList = base.filter(bodyFilter);
@@ -2294,7 +2303,10 @@ function start(data, palettes, sprites) {
       <div class="pick-card" data-card="${key}">
         <div class="pick-head">
           <h3 class="pick-title">${label}</h3>
-          <button type="button" class="ftoggle${nFilters ? ' on' : ''}" data-fopen="${key}" aria-expanded="${fopen}">Filters${nFilters ? ` <span class="fcount">${nFilters}</span>` : ''}</button>
+          <div class="pick-tools">
+            <label class="tgl" title="When on, picking ${isEyes ? 'eyes' : 'a body'} here also picks the same character's ${isEyes ? 'body' : 'eyes'}"><input type="checkbox" data-auto="${key}"${state.auto[key] ? ' checked' : ''}><span>Auto match ${isEyes ? 'body' : 'eyes'}</span></label>
+            <button type="button" class="ftoggle${nFilters ? ' on' : ''}" data-fopen="${key}" aria-expanded="${fopen}">Filters${nFilters ? ` <span class="fcount">${nFilters}</span>` : ''}</button>
+          </div>
         </div>
         <div class="badge-row"><button type="button" class="dice-btn" data-action="${isEyes ? 'rand-eyes' : 'rand-body'}" aria-label="Random ${label.toLowerCase()}" title="Random ${label.toLowerCase()}">🎲</button>${badge}${match}</div>
         <div class="filters-panel"${fopen ? '' : ' hidden'}>${includeRow}${moodRow}</div>
@@ -2445,6 +2457,7 @@ function start(data, palettes, sprites) {
       if (pick.dataset.pick === 'color') state.colorIdx = Number(pick.dataset.idx);
       else if (pick.dataset.pick === 'body') state.body = byId.get(Number(pick.dataset.id));
       else state.eyes = byId.get(Number(pick.dataset.id));
+      if (pick.dataset.pick === 'body' || pick.dataset.pick === 'eyes') applyAutoMatch(pick.dataset.pick);
       return render();
     }
     if (e.target.closest('[data-paste-open]')) return openPaste();
@@ -2552,8 +2565,8 @@ function start(data, palettes, sprites) {
     const btn = e.target.closest('[data-action]');
     if (!btn || btn.disabled) return;
     switch (btn.dataset.action) {
-      case 'rand-body': if (bodiesList.length) state.body = choice(bodiesList); break;
-      case 'rand-eyes': if (eyesList.length) state.eyes = choice(eyesList); break;
+      case 'rand-body': if (bodiesList.length) { state.body = choice(bodiesList); applyAutoMatch('body'); } break;
+      case 'rand-eyes': if (eyesList.length) { state.eyes = choice(eyesList); applyAutoMatch('eyes'); } break;
       case 'rand-color': state.colorIdx = randInt(pals.length); break;
       case 'rand-all':
         if (bodiesList.length) state.body = choice(bodiesList);
@@ -3075,6 +3088,7 @@ function start(data, palettes, sprites) {
       refreshMem(m);
       return;
     }
+    if (t.dataset.auto) { state.auto[t.dataset.auto] = t.checked; saveAuto(); return render(); }
     if (t.dataset.opt) { opts[t.dataset.opt] = t.checked; return render(); }
     if (t.dataset.hist) {
       if (t.checked) state.selected.add(t.dataset.hist); else state.selected.delete(t.dataset.hist);
