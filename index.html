@@ -622,7 +622,7 @@ const getCharType = c => CHAR_TYPES[c.Name.toUpperCase()] || 'other';
 
 const HISTORY_SHOWN = 18;
 const HISTORY_STORED = 100;
-const APP_VERSION = 'v5.2';          // bump when you ship a change
+const APP_VERSION = 'v5.3';          // bump when you ship a change
 const APP_UPDATED = '15 Dec 2026';    // and update the date here
 const STORAGE_KEY = 'tamapara-history-v1';
 const FAV_KEY = 'tamapara-favorites-v1';
@@ -3088,7 +3088,7 @@ function start(data, palettes, sprites) {
       refreshMem(m);
       return;
     }
-    if (t.dataset.auto) { state.auto[t.dataset.auto] = t.checked; saveAuto(); return render(); }
+    if (t.dataset.auto) { state.auto[t.dataset.auto] = t.checked; saveAuto(); if (t.checked) applyAutoMatch(t.dataset.auto); return render(); }
     if (t.dataset.opt) { opts[t.dataset.opt] = t.checked; return render(); }
     if (t.dataset.hist) {
       if (t.checked) state.selected.add(t.dataset.hist); else state.selected.delete(t.dataset.hist);
