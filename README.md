@@ -8,9 +8,9 @@ Preview any body, eyes and colour combination for Tamagotchi Paradise characters
 
 **Generator.** Pick a body, eyes and colour, and the preview updates straight away. Each picker has its own randomise button, and Randomise all rerolls all three. Preview all shows every option with your other selections applied. Match copies the character from the other card, which covers the common case where no complicated breeding is involved.
 
-**Filters.** Choose which biomes appear: Jade Forest, Land, Water, Sky, Ice and Tropics. Optional toggles include non-adult bodies, Lab Tama bodies and Lab Tama eyes. You may need to remake your selections after changing filters.
+**Filters.** Choose which biomes appear: Jade Forest, Land, Water, Sky, Ice, Tropics, Cosmic and OG Planet (Tamagotchi Planet). Cosmic and OG Planet bring their own adults; New Tama Planet has its own kid and young stages but reuses adults from the other biomes. Optional toggles include non-adult bodies, Lab Tama bodies and Lab Tama eyes. You may need to remake your selections after changing filters.
 
-**Growth instructions.** Click any history item to see point-form steps for raising that combination (breeding, field, food, care), based on the official Tamagotchi Paradise growth charts. If body, eyes and colour all come from the same character, it tells you to hatch a new egg instead.
+**Growth instructions.** Click any history item to see point-form steps for raising that combination (breeding, field, food, care), based on the official Tamagotchi Paradise growth charts, including the three Neon Planets (Cosmic, New Tama and Tamagotchi/OG). Adults that grow on more than one planet list each route. If body, eyes and colour all come from the same character, it tells you to hatch a new egg instead.
 
 **History and Favourites.** History logs every generated combination, and re-picked combinations move to the top. Favourite a character with the heart button and rename it (for example, "Henry the LEOPATCHI").
 

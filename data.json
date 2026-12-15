@@ -110,6 +110,54 @@
       ]
     },
     {
+      "Name": "GALAXY KID",
+      "Id": 2135,
+      "Stage": 3,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        32
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "NEWTAMA KID",
+      "Id": 2157,
+      "Stage": 3,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        26
+      ],
+      "MouthPos": [
+        0,
+        30
+      ]
+    },
+    {
+      "Name": "MARUTCHI",
+      "Id": 2178,
+      "Stage": 3,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        29
+      ],
+      "MouthPos": [
+        0,
+        31
+      ]
+    },
+    {
       "Name": "ROAR YOUNG",
       "Id": 3005,
       "Stage": 4,
@@ -483,6 +531,198 @@
       "MouthPos": [
         0,
         19
+      ]
+    },
+    {
+      "Name": "PIKO YOUNG",
+      "Id": 3136,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        32
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "SLITHR YOUNG",
+      "Id": 3137,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        29
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "ORBIT YOUNG",
+      "Id": 3138,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        23
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "MECH YOUNG",
+      "Id": 3139,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        25
+      ],
+      "MouthPos": [
+        0,
+        27
+      ]
+    },
+    {
+      "Name": "LAND YOUNG",
+      "Id": 3158,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        24
+      ],
+      "MouthPos": [
+        0,
+        31
+      ]
+    },
+    {
+      "Name": "WATER YOUNG",
+      "Id": 3159,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        -1,
+        30
+      ],
+      "MouthPos": [
+        -1,
+        31
+      ]
+    },
+    {
+      "Name": "SKY YOUNG",
+      "Id": 3160,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        31
+      ],
+      "MouthPos": [
+        0,
+        31
+      ]
+    },
+    {
+      "Name": "FOREST YOUNG",
+      "Id": 3161,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        26
+      ],
+      "MouthPos": [
+        0,
+        27
+      ]
+    },
+    {
+      "Name": "CURL YOUNG",
+      "Id": 3179,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        24
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "SPARKL YOUNG",
+      "Id": 3180,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        17
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "FLUFFY YOUNG",
+      "Id": 3181,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        19
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "TAMA YOUNG",
+      "Id": 3182,
+      "Stage": 4,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        24
+      ],
+      "MouthPos": [
+        0,
+        29
       ]
     },
     {
@@ -2096,6 +2336,454 @@
       "MouthPos": [
         0,
         18
+      ]
+    },
+    {
+      "Name": "COSMITCHI",
+      "Id": 4140,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        -2,
+        21
+      ],
+      "MouthPos": [
+        0,
+        20
+      ]
+    },
+    {
+      "Name": "HOSHIMORTCHI",
+      "Id": 4141,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        -6,
+        19
+      ],
+      "MouthPos": [
+        0,
+        20
+      ]
+    },
+    {
+      "Name": "UCHUTCHI",
+      "Id": 4142,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        -1,
+        16
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "KUMAMUTCHI",
+      "Id": 4143,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        25
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "UKIUKITCHI",
+      "Id": 4144,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        25
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "POCHIPOTCHI",
+      "Id": 4145,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        13
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "TAKONYATCHI",
+      "Id": 4146,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        26
+      ],
+      "MouthPos": [
+        0,
+        28
+      ]
+    },
+    {
+      "Name": "KUMARSTCHI",
+      "Id": 4147,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        18
+      ],
+      "MouthPos": [
+        0,
+        19
+      ]
+    },
+    {
+      "Name": "HANAWATCHI",
+      "Id": 4148,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        19
+      ],
+      "MouthPos": [
+        0,
+        24
+      ]
+    },
+    {
+      "Name": "NAGAREBOTCHI",
+      "Id": 4149,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        17
+      ],
+      "MouthPos": [
+        0,
+        19
+      ]
+    },
+    {
+      "Name": "PLANETCHI",
+      "Id": 4150,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        15
+      ],
+      "MouthPos": [
+        0,
+        19
+      ]
+    },
+    {
+      "Name": "QUEPEALETCHI",
+      "Id": 4151,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        -1,
+        15
+      ],
+      "MouthPos": [
+        0,
+        18
+      ]
+    },
+    {
+      "Name": "MAMEROBOTCHI",
+      "Id": 4152,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        18
+      ],
+      "MouthPos": [
+        0,
+        18
+      ]
+    },
+    {
+      "Name": "UCHUHIKOTCHI",
+      "Id": 4153,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        19
+      ],
+      "MouthPos": [
+        1,
+        24
+      ]
+    },
+    {
+      "Name": "SATELATCHI",
+      "Id": 4154,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        26
+      ],
+      "MouthPos": [
+        0,
+        32
+      ]
+    },
+    {
+      "Name": "PARABOLATCHI",
+      "Id": 4155,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        10
+      ],
+      "MouthPos": [
+        0,
+        16
+      ]
+    },
+    {
+      "Name": "MIMIMIMITCHI",
+      "Id": 4156,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        21
+      ],
+      "MouthPos": [
+        0,
+        24
+      ]
+    },
+    {
+      "Name": "MEMETCHI",
+      "Id": 4183,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        21
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "MAKIKO",
+      "Id": 4185,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        19
+      ],
+      "MouthPos": [
+        0,
+        20
+      ]
+    },
+    {
+      "Name": "GOZARUTCHI",
+      "Id": 4186,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        18
+      ],
+      "MouthPos": [
+        0,
+        20
+      ]
+    },
+    {
+      "Name": "LOVELITCHI",
+      "Id": 4187,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        20
+      ],
+      "MouthPos": [
+        0,
+        22
+      ]
+    },
+    {
+      "Name": "MELODYTCHI",
+      "Id": 4188,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        22
+      ],
+      "MouthPos": [
+        0,
+        22
+      ]
+    },
+    {
+      "Name": "MORIRITCHI",
+      "Id": 4189,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        22
+      ],
+      "MouthPos": [
+        0,
+        22
+      ]
+    },
+    {
+      "Name": "KUROMAMETCHI",
+      "Id": 4190,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        20
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "MILKTCHI",
+      "Id": 4191,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        21
+      ],
+      "MouthPos": [
+        0,
+        21
+      ]
+    },
+    {
+      "Name": "NELIATCHI",
+      "Id": 4192,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        23
+      ],
+      "MouthPos": [
+        0,
+        23
+      ]
+    },
+    {
+      "Name": "UNIMARUTCHI",
+      "Id": 4193,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        23
+      ],
+      "MouthPos": [
+        0,
+        24
+      ]
+    },
+    {
+      "Name": "WEEPTCHI",
+      "Id": 4194,
+      "Stage": 5,
+      "IsJade": false,
+      "IsNeon": true,
+      "IsExternal": false,
+      "EyePos": [
+        0,
+        18
+      ],
+      "MouthPos": [
+        0,
+        20
       ]
     },
     {

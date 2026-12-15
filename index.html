@@ -558,7 +558,7 @@ dialog#rc-dialog::backdrop { background: #000; }
 <script>
 'use strict';
 
-// ── Character type mapping (Land / Water / Sky / Jade / Ice / Tropics) ──────────────────────
+// ── Character type mapping (Land / Water / Sky / Jade / Ice / Tropics / Cosmic / New Tama / OG) ──────────────────────
 const CHAR_TYPES = {
   // LAND adults
   'MEOWTCHI': 'land', 'POCHITCHI': 'land', 'GUMAX': 'land', 'RATCHI': 'land',
@@ -602,13 +602,27 @@ const CHAR_TYPES = {
   // TROPICS kid and young stages
   'TROPICAL KID': 'tropics', 'TROPICAL ROAR YOUNG': 'tropics', 'TROPICAL TODDLE YOUNG': 'tropics', 'TROPICAL LICK YOUNG': 'tropics',
   'TROPICAL SPROUT YOUNG': 'tropics',
+  // COSMIC PLANET adults, kid and young stages
+  'COSMITCHI': 'cosmic', 'HOSHIMORTCHI': 'cosmic', 'UCHUTCHI': 'cosmic', 'KUMAMUTCHI': 'cosmic',
+  'UKIUKITCHI': 'cosmic', 'POCHIPOTCHI': 'cosmic', 'TAKONYATCHI': 'cosmic', 'KUMARSTCHI': 'cosmic',
+  'HANAWATCHI': 'cosmic', 'NAGAREBOTCHI': 'cosmic', 'PLANETCHI': 'cosmic', 'QUEPEALETCHI': 'cosmic',
+  'MAMEROBOTCHI': 'cosmic', 'UCHUHIKOTCHI': 'cosmic', 'SATELATCHI': 'cosmic', 'PARABOLATCHI': 'cosmic',
+  'MIMIMIMITCHI': 'cosmic',
+  'GALAXY KID': 'cosmic', 'PIKO YOUNG': 'cosmic', 'SLITHR YOUNG': 'cosmic', 'ORBIT YOUNG': 'cosmic', 'MECH YOUNG': 'cosmic',
+  // NEW TAMA PLANET kid and young stages (its adults are existing characters from the other biomes)
+  'NEWTAMA KID': 'newtama', 'LAND YOUNG': 'newtama', 'WATER YOUNG': 'newtama', 'SKY YOUNG': 'newtama', 'FOREST YOUNG': 'newtama',
+  // OG PLANET (Tamagotchi Planet) adults, kid and young stages
+  'MEMETCHI': 'og', 'MAKIKO': 'og', 'GOZARUTCHI': 'og',
+  'LOVELITCHI': 'og', 'MELODYTCHI': 'og', 'MORIRITCHI': 'og', 'KUROMAMETCHI': 'og',
+  'NELIATCHI': 'og', 'MILKTCHI': 'og', 'UNIMARUTCHI': 'og', 'WEEPTCHI': 'og',
+  'MARUTCHI': 'og', 'CURL YOUNG': 'og', 'SPARKL YOUNG': 'og', 'FLUFFY YOUNG': 'og', 'TAMA YOUNG': 'og',
 };
 const getCharType = c => CHAR_TYPES[c.Name.toUpperCase()] || 'other';
 
 const HISTORY_SHOWN = 18;
 const HISTORY_STORED = 100;
-const APP_VERSION = 'v4.9';          // bump when you ship a change
-const APP_UPDATED = '22 Oct 2026';    // and update the date here
+const APP_VERSION = 'v5.0';          // bump when you ship a change
+const APP_UPDATED = '15 Dec 2026';    // and update the date here
 const STORAGE_KEY = 'tamapara-history-v1';
 const FAV_KEY = 'tamapara-favorites-v1';
 const PENCIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>';
@@ -886,7 +900,7 @@ function start(data, palettes, sprites) {
   }
 
   // ── State ──────────────────────────────────────────────────────────────────
-  const opts = { land: true, water: true, sky: true, jade: true, ice: true, tropics: true, nonBreedableEyes: false, externalEyes: false, nonBreedableBodies: false, externalBodies: false };
+  const opts = { land: true, water: true, sky: true, jade: true, ice: true, tropics: true, cosmic: true, og: true, nonBreedableEyes: false, externalEyes: false, nonBreedableBodies: false, externalBodies: false };
   const state = {
     body: null, eyes: null, colorIdx: 0,
     history: new Map(),        // key -> { bodyId, eyesId, colorName, canvas }
@@ -934,13 +948,14 @@ function start(data, palettes, sprites) {
   const addMood = (mood, names) => names.forEach(n => { EYES_MOOD[n] = mood; });
   addMood('tough', ['GUMAX', 'RATCHI', 'MOLMOTCHI', 'HEAVYTCHI', 'BEAVERTCHI', 'IMORITCHI', 'SHARKTCHI', 'GUSOKUTCHI', 'EAGLETCHI', 'KABUTOTCHI',
     'CHODRACOTCHI', 'TIGAOTCHI', 'SPARROTCHI', 'SHIITAKETCHI', 'TARANTYTCHI', 'CROCOTCHI', 'IGUANATCHI', 'WOLFTCHI', 'POLAKUMATCHI',
-    'MOOSETCHI', 'LEMMINGTCHI', 'NERINETCHI', 'YAYTYTCHI']);
+    'MOOSETCHI', 'LEMMINGTCHI', 'NERINETCHI', 'YAYTYTCHI', 'KUMARSTCHI', 'KUROMAMETCHI']);
   addMood('sad', ['SHEEPTCHI', 'LEOPATCHI', 'POTSUNENTCHI', 'BATATCHI', 'KIWITCHI', 'MAGMATCHI', 'SUIGYUTCHI', 'PANBOOTCHI', 'NAMAKEMOTCHI',
-    'TROPICAL POTSUNENTCHI', 'RAKKOTCHI', 'DANGOUOTCHI', 'HOBOHORNTCHI']);
+    'TROPICAL POTSUNENTCHI', 'RAKKOTCHI', 'DANGOUOTCHI', 'HOBOHORNTCHI', 'NAGAREBOTCHI', 'UNIMARUTCHI']);
   addMood('small', ['POCHITCHI', 'MIMITCHI', 'SEBIRETCHI', 'TUSTUSTCHI', 'IRUKATCHI', 'KAMETCHI', 'KUJIRATCHI', 'URUOTCHI', 'ANKOTCHI', 'OTOTOTCHI',
     'KURARATCHI', 'MENDAKOTCHI', 'AMEFURATCHI', 'BATCHI', 'TENTOTCHI', 'HATCHITCHI', 'KUCHIPATCHI', 'ISHIKOROTCHI', 'YAYACORNTCHI',
     'TANOONTCHI', 'TOKIPATCHI', 'FOREST KUCHIPATCHI', 'PEATCHI', 'NAPPATCHI', 'RUSHRADITCHI', 'TATSUTCHI', 'TENATCHI', 'KUIKUITCHI',
-    'YASHIKITCHI', 'ANANATCHI', 'AVOVOTCHI', 'MANAPATCHI', 'AZARATCHI', 'GINJIROTCHI', 'HOPPENTCHI', 'YUKIUSATCHI', 'YUKIRARATCHI']);
+    'YASHIKITCHI', 'ANANATCHI', 'AVOVOTCHI', 'MANAPATCHI', 'AZARATCHI', 'GINJIROTCHI', 'HOPPENTCHI', 'YUKIUSATCHI', 'YUKIRARATCHI',
+    'HOSHIMORTCHI', 'UCHUTCHI', 'KUMAMUTCHI', 'PLANETCHI', 'QUEPEALETCHI', 'UCHUHIKOTCHI', 'SATELATCHI', 'PARABOLATCHI', 'GOZARUTCHI']);
   // Baby, kid and young stages all share plain dot eyes; anything not listed counts as Cute.
   const eyesMood = c => (c.Stage < 5 || c.Name === 'BBMARUTCHI') ? 'small' : (EYES_MOOD[c.Name.toUpperCase()] || 'cute');
   // Special adds to a style rather than replacing it: Chodracotchi's eyes stay Tough, for example.
@@ -954,6 +969,8 @@ function start(data, palettes, sprites) {
     if (t === 'jade' && !opts.jade) return false;
     if (t === 'ice' && !opts.ice) return false;
     if (t === 'tropics' && !opts.tropics) return false;
+    if (t === 'cosmic' && !opts.cosmic) return false;
+    if (t === 'og' && !opts.og) return false;
     if (c.IsJade && !opts.jade) return false;
     return true;
   }
@@ -983,15 +1000,17 @@ function start(data, palettes, sprites) {
   addType('mammal', ['MEOWTCHI', 'POCHITCHI', 'GUMAX', 'RATCHI', 'MAMETCHI', 'MIMITCHI', 'MOLMOTCHI', 'BEAVERTCHI', 'MONGATCHI', 'BATCHI',
     'YAYACORNTCHI', 'KONKOTCHI', 'TIGAOTCHI', 'TANOONTCHI', 'LESSAPANTCHI', 'KANOKOTCHI', 'SUIGYUTCHI', 'PANBOOTCHI',
     'TROPICAL MEOWTCHI', 'MADILLOTCHI', 'TENATCHI', 'NAMAKEMOTCHI', 'KUIKUITCHI', 'WOLFTCHI', 'OKOJOTCHI', 'POLAKUMATCHI',
-    'RAKKOTCHI', 'MOOSETCHI', 'LEMMINGTCHI', 'YUKIUSATCHI', 'MEERTCHI', 'SHYONTCHI']);
+    'RAKKOTCHI', 'MOOSETCHI', 'LEMMINGTCHI', 'YUKIUSATCHI', 'MEERTCHI', 'SHYONTCHI',
+    'COSMITCHI', 'KUMAMUTCHI', 'UKIUKITCHI', 'POCHIPOTCHI', 'MIMIMIMITCHI', 'LOVELITCHI', 'KUROMAMETCHI', 'MILKTCHI']);
   addType('bird', ['TUSTUSTCHI', 'HORHOTCHI', 'EAGLETCHI', 'KUCHIPATCHI', 'BATATCHI', 'PEACOTCHI', 'KIWITCHI', 'FOREST HORHOTCHI', 'KACHITCHI',
-    'TOKIPATCHI', 'FOREST KUCHIPATCHI', 'SPARROTCHI', 'PAROROTCHI', 'HOPPENTCHI', 'RAICHOTCHI', 'OMARUTCHI']);
+    'TOKIPATCHI', 'FOREST KUCHIPATCHI', 'SPARROTCHI', 'PAROROTCHI', 'HOPPENTCHI', 'RAICHOTCHI', 'OMARUTCHI',
+    'PLANETCHI', 'QUEPEALETCHI', 'UCHUHIKOTCHI', 'SATELATCHI', 'PARABOLATCHI']);
   addType('insect', ['GUSOKUTCHI', 'PAPILLOTCHI', 'KABUTOTCHI', 'TENTOTCHI', 'HATCHITCHI']);
   addType('reptile', ['SEBIRETCHI', 'LEOPATCHI', 'ELIZARDOTCHI', 'HEAVYTCHI', 'KAMETCHI', 'CHODRACOTCHI', 'TATSUTCHI', 'CROCOTCHI', 'CHAMELEOTCHI',
     'IGUANATCHI']);
   addType('aqua', ['IRUKATCHI', 'KUJIRATCHI', 'AXOLOPATCHI', 'IMORITCHI', 'KAWAZUTCHI', 'URUOTCHI', 'TACHUTCHI', 'SHARKTCHI', 'ANKOTCHI',
     'OTOTOTCHI', 'KURARATCHI', 'MENDAKOTCHI', 'AMEFURATCHI', 'MERMARINTCHI', 'POIZUTCHI', 'MANAPATCHI', 'AZARATCHI', 'ICY IRUKATCHI',
-    'GINJIROTCHI', 'NERINETCHI', 'DANGOUOTCHI', 'YAYTYTCHI', 'HOBOHORNTCHI']);
+    'GINJIROTCHI', 'NERINETCHI', 'DANGOUOTCHI', 'YAYTYTCHI', 'HOBOHORNTCHI', 'UCHUTCHI', 'TAKONYATCHI', 'KUMARSTCHI']);
   const typeOf = c => BODY_TYPE[c.Name.toUpperCase()] || 'other';
   const matchesCare = c => state.stars.size === 0 || state.stars.has(careOf(c));
   const matchesType = c => state.types.size === 0 || state.types.has(typeOf(c));
@@ -1955,8 +1974,8 @@ function start(data, palettes, sprites) {
   // ── Rendering ──────────────────────────────────────────────────────────────
   // ── Growing guide ──────────────────────────────────────────────────────────
   // Data from the official Tamagotchi Paradise growth charts. The game has six biomes (Jade Forest,
-  // Land, Water, Sky, Ice, Tropics) and each young stage lists its adults from the top care tier down
-  // (tier 0 = 5 food, 5 happy).
+  // Land, Water, Sky, Ice, Tropics) plus the three Neon Planets (Cosmic, New Tama, Tamagotchi/OG), and each
+  // young stage lists its adults from the top care tier down (tier 0 = 5 food, 5 happy).
   const GROWTH_PATHS = [
     { field: 'Land', young: 'Roar Young', food: 'Meat', adults: ['MEOWTCHI', 'POCHITCHI', 'GUMAX', 'RATCHI'] },
     { field: 'Land', young: 'Toddle Young', food: 'Carrot', adults: ['MAMETCHI', 'MIMITCHI', 'MOLMOTCHI', 'SHEEPTCHI'] },
@@ -1983,12 +2002,37 @@ function start(data, palettes, sprites) {
     { field: 'Tropical', young: 'Lick Young', food: 'Tropical Critter', adults: ['KUIKUITCHI', 'POIZUTCHI', 'CHAMELEOTCHI', 'IGUANATCHI'] },
     { field: 'Tropical', young: 'Sprout Young', food: null, adults: ['YASHIKITCHI', 'TROPICAL POTSUNENTCHI', 'ANANATCHI', 'AVOVOTCHI'] },
   ];
+  // Neon Planets. Young names have no prefix. Adults that already exist in another biome get a second
+  // route (see BODY_ALT) rather than a second sprite.
+  const NEON_PATHS = [
+    { field: 'Cosmic Planet', young: 'Piko Young', food: 'Sparkle food', adults: ['COSMITCHI', 'HOSHIMORTCHI', 'UCHUTCHI', 'KUMAMUTCHI'] },
+    { field: 'Cosmic Planet', young: 'Slithr Young', food: 'Squiggle food', adults: ['UKIUKITCHI', 'POCHIPOTCHI', 'TAKONYATCHI', 'KUMARSTCHI'] },
+    { field: 'Cosmic Planet', young: 'Orbit Young', food: 'Whirly food', adults: ['HANAWATCHI', 'NAGAREBOTCHI', 'PLANETCHI', 'QUEPEALETCHI'] },
+    { field: 'Cosmic Planet', young: 'Mech Young', food: null, adults: ['MAMEROBOTCHI', 'UCHUHIKOTCHI', 'SATELATCHI', 'PARABOLATCHI'] },
+    { field: 'New Tama Planet', young: 'Land Young', food: 'Land food', adults: ['MEOWTCHI', 'OKOJOTCHI', 'MOLMOTCHI', 'TENATCHI'] },
+    { field: 'New Tama Planet', young: 'Water Young', food: 'Water food', adults: ['IRUKATCHI', 'AXOLOPATCHI', 'MENDAKOTCHI', 'KAWAZUTCHI'] },
+    { field: 'New Tama Planet', young: 'Sky Young', food: 'Sky food', adults: ['HORHOTCHI', 'GEMTCHI', 'MONGATCHI', 'BATCHI'] },
+    { field: 'New Tama Planet', young: 'Forest Young', food: null, adults: ['LESSAPANTCHI', 'PAROROTCHI', 'KANOKOTCHI', 'YUKIUSATCHI'] },
+    { field: 'Tamagotchi Planet', young: 'Curl Young', food: 'Strawberry food', adults: ['MEMETCHI', 'FURAWATCHI', 'MAKIKO', 'GOZARUTCHI'] },
+    { field: 'Tamagotchi Planet', young: 'Sparkl Young', food: 'Tomato and donut food', adults: ['LOVELITCHI', 'MELODYTCHI', 'MORIRITCHI', 'KUROMAMETCHI'] },
+    { field: 'Tamagotchi Planet', young: 'Fluffy Young', food: 'Rice ball food', adults: ['NELIATCHI', 'MILKTCHI', 'UNIMARUTCHI', 'WEEPTCHI'],
+      note: 'Gene characters (Omarutchi, Pooptchi, Shykutchi) cannot be raised from food or care alone. If your Tama carries their genes through Fluffy Young, it ignores diet and follows that character\'s young line, and with 2 gene marks it grows into that character itself.' },
+    { field: 'Tamagotchi Planet', young: 'Tama Young', food: null, adults: ['MAMETCHI', 'MIMITCHI', 'KUCHIPATCHI', 'POCHITCHI'] },
+  ];
   // Young stages of the newer biomes are named with a prefix in data.json, like FOREST ROAR YOUNG.
   const YOUNG_PREFIX = { 'Jade Forest': 'FOREST ', 'Ice': 'FROZEN ', 'Tropical': 'TROPICAL ' };
   const BODY_GROWTH = {}, YOUNG_GROWTH = {};
   for (const path of GROWTH_PATHS) {
     path.adults.forEach((n, tier) => { BODY_GROWTH[n] = { ...path, tier }; });
     YOUNG_GROWTH[((YOUNG_PREFIX[path.field] || '') + path.young).toUpperCase()] = path;
+  }
+  const BODY_ALT = {};   // adults that also grow on a Neon Planet: name -> [paths]
+  for (const path of NEON_PATHS) {
+    path.adults.forEach((n, tier) => {
+      if (BODY_GROWTH[n]) (BODY_ALT[n] = BODY_ALT[n] || []).push({ ...path, tier });
+      else BODY_GROWTH[n] = { ...path, tier };
+    });
+    YOUNG_GROWTH[path.young.toUpperCase()] = path;
   }
   const SPECIAL_GROWTH = {
     'CHODRACOTCHI': { field: 'Land', avoid: 'Sprout Young', connect: 'Connect your Pink Land shell with a Blue Water shell and a Purple Sky shell.' },
@@ -1997,8 +2041,11 @@ function start(data, palettes, sprites) {
     'TATSUTCHI': { field: 'Jade Forest', avoid: 'Sprout Young', connect: 'Connect your Jade Forest shell with two shells of different colours.' },
     'HOBOHORNTCHI': { field: 'Ice', avoid: 'Float Young', connect: 'Connect your White Glacier shell with two shells of different colours.' },
     'MANAPATCHI': { field: 'Tropical', avoid: 'Sprout Young', connect: 'Connect your Orange Tropics shell with two shells of different colours.' },
+    'MIMIMIMITCHI': { field: 'Cosmic Planet', avoid: 'Mech Young', connect: 'Connect a Neon Planets shell with two shells of different colours during the young stage. It cannot evolve from Mech Young, and it only appears on Cosmic Planet.' },
   };
-  const KID_FIELD = { 'LAND KID': 'Land', 'WATER KID': 'Water', 'SKY KID': 'Sky', 'FOREST KID': 'Jade Forest', 'FROZEN KID': 'Ice', 'TROPICAL KID': 'Tropical' };
+  const KID_FIELD = { 'LAND KID': 'Land', 'WATER KID': 'Water', 'SKY KID': 'Sky', 'FOREST KID': 'Jade Forest', 'FROZEN KID': 'Ice', 'TROPICAL KID': 'Tropical',
+    'GALAXY KID': 'Cosmic Planet', 'NEWTAMA KID': 'New Tama Planet', 'MARUTCHI': 'Tamagotchi Planet' };
+  const PLANET_KID = { 'Cosmic Planet': 'Galaxy Kid', 'New Tama Planet': 'Newtama Kid', 'Tamagotchi Planet': 'Marutchi' };
   const TIERS = [
     ['5 food and 5 happy', 'Fill the hunger meter 5 times and the happy meter 5 times, with no care mistakes.'],
     ['4 food and 4 happy, or 1 care mistake', 'Either fill the hunger meter 4 times and the happy meter 4 times, or make 1 care mistake.'],
@@ -2008,7 +2055,10 @@ function start(data, palettes, sprites) {
   const nice = n => n.toLowerCase().replace(/(^|\s)(\w)/g, (m, sp, ch) => sp + ch.toUpperCase());
   const normName = n => n.toUpperCase().replace(/\s+/g, ' ').trim();
 
-  const fieldStep = f => ({
+  const fieldStep = f => PLANET_KID[f] ? ({
+    title: `Raise the baby on ${f}`,
+    hint: `Each 15 minutes spent there earns a cell, and 4 cells evolve Babymarutchi into ${PLANET_KID[f]}. Each Neon Planet has its own kid, so switching planets before then changes which kid and which chart you get.`,
+  }) : ({
     title: `Raise the baby in the ${f} field`,
     hint: `Each 15 minutes spent in a field earns a cell for it, so spend the baby stage there.`,
   });
@@ -2033,6 +2083,15 @@ function start(data, palettes, sprites) {
     'Tropical Meat': ['Tropical Patty', 'Tropical Steak', 'Hawaiian Burger'],
     'Tropical Fruit': ['Banana', 'Tropical Fruits', 'Fruit Jelly', 'Banana on a Stick'],
     'Tropical Critter': ['Meal Critters', 'Butterfly Snacks', 'Butterfly Salad'],
+    'Sparkle food': ['Sparkle Berry (+1)', 'Sparkle Fruit (+2)', 'Stargaze Pie (+4)', 'Zero-Gravity Juice (+4)'],
+    'Squiggle food': ['Squiggle Sausages (+1)', 'Squiggle Ham (+2)', 'Invader Sandwich (+4)'],
+    'Whirly food': ['Mobius Donut (+1)', 'Whirlwind Baumkuchen (+2)', 'Moonwalk Donut (+4)'],
+    'Land food': ['Carrot (+1)', 'Big Meat (+2)', 'Shredded Carrot (+4)'],
+    'Water food': ['Shellfish (+1)', 'Seafood (+2)', 'Fried Fish (+4)', 'Grilled Shellfish (+4)'],
+    'Sky food': ['Corn (+1)', 'Whole Chicken (+2)', 'Corn Flakes (+4)'],
+    'Strawberry food': ['Strawberry (+1)', 'Matsutake (+2)', 'Strawberry Tart (+4)'],
+    'Tomato and donut food': ['Tomato (+1)', 'Tamadonuts (+2)', 'Spaghetti (+4)'],
+    'Rice ball food': ['Long Roll (+1)', 'Rice Ball (+2)', 'Rice Ball Lunch (+4)', 'Sandwich Roll (+4)'],
   };
   const joinOr = list => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' or ' + list[list.length - 1];
   const foodStep = path => path.food
@@ -2100,11 +2159,17 @@ function start(data, palettes, sprites) {
       steps.push(foodStep(info));
       const [t, h] = TIERS[info.tier];
       steps.push({ title: `Care for it: ${t}`, hint: h });
+      if (info.note) notes.push(info.note);
+      for (const alt of BODY_ALT[bn] || []) {
+        const via = alt.food ? `feed ${alt.food} to lead to ${nice(alt.young)}` : `keep the diet indeterminate to lead to ${nice(alt.young)}`;
+        notes.push(`${B} also grows on ${alt.field}: raise the baby there, ${via}, then care for it with ${TIERS[alt.tier][0].toLowerCase()}.${alt.note ? ' ' + alt.note : ''}`);
+      }
     } else if (body.Stage === 4 && YOUNG_GROWTH[bn]) {
       const path = YOUNG_GROWTH[bn];
       steps.push(fieldStep(path.field));
       steps.push(foodStep(path));
       notes.push(`${B} is a young stage, not a final form. Keep raising it with good care to reach an adult.`);
+      if (path.note) notes.push(path.note);
     } else if (body.Stage === 3 && KID_FIELD[bn]) {
       steps.push(fieldStep(KID_FIELD[bn]));
       notes.push(`${B} is a kid stage, not a final form. It appears after the baby stage in that field.`);
@@ -2305,6 +2370,8 @@ function start(data, palettes, sprites) {
               ${check('jade', '🎋 Jade', opts.jade)}
               ${check('ice', '❄️ Ice', opts.ice)}
               ${check('tropics', '🌺 Tropics', opts.tropics)}
+              ${check('cosmic', '🪐 Cosmic', opts.cosmic)}
+              ${check('og', '🍓 OG Planet', opts.og)}
             </div>
           </section>
           <section class="pick-grid" aria-label="Pickers">
