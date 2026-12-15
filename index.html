@@ -622,7 +622,7 @@ const getCharType = c => CHAR_TYPES[c.Name.toUpperCase()] || 'other';
 
 const HISTORY_SHOWN = 18;
 const HISTORY_STORED = 100;
-const APP_VERSION = 'v5.3';          // bump when you ship a change
+const APP_VERSION = 'v5.4';          // bump when you ship a change
 const APP_UPDATED = '15 Dec 2026';    // and update the date here
 const STORAGE_KEY = 'tamapara-history-v1';
 const FAV_KEY = 'tamapara-favorites-v1';
@@ -901,7 +901,7 @@ function start(data, palettes, sprites) {
   }
 
   // ── State ──────────────────────────────────────────────────────────────────
-  const opts = { land: true, water: true, sky: true, jade: true, ice: true, tropics: true, cosmic: true, og: true, nonBreedableEyes: false, externalEyes: false, nonBreedableBodies: false, externalBodies: false };
+  const opts = { land: true, water: true, sky: true, jade: true, ice: true, tropics: true, cosmic: true, newtama: true, og: true, nonBreedableEyes: false, externalEyes: false, nonBreedableBodies: false, externalBodies: false };
   const state = {
     body: null, eyes: null, colorIdx: 0,
     history: new Map(),        // key -> { bodyId, eyesId, colorName, canvas }
@@ -967,6 +967,8 @@ function start(data, palettes, sprites) {
   const eyesTags = c => SPECIAL_GROWTH[normName(c.Name)] ? [eyesMood(c), 'special'] : [eyesMood(c)];
 
   function charaFilter(c) {
+    // Characters that also grow on a Neon Planet (e.g. Meowtchi on New Tama Planet) show if either biome is ticked.
+    if ((EXTRA_TYPES[normName(c.Name)] || []).some(x => opts[x])) return true;
     const t = getCharType(c);
     if (t === 'land' && !opts.land) return false;
     if (t === 'water' && !opts.water) return false;
@@ -2052,6 +2054,9 @@ function start(data, palettes, sprites) {
     });
     YOUNG_GROWTH[path.young.toUpperCase()] = path;
   }
+  const PLANET_TYPE = { 'Cosmic Planet': 'cosmic', 'New Tama Planet': 'newtama', 'Tamagotchi Planet': 'og' };
+  const EXTRA_TYPES = {};   // name -> extra biome types, for adults that also grow on a Neon Planet
+  for (const [n, alts] of Object.entries(BODY_ALT)) EXTRA_TYPES[n] = alts.map(a => PLANET_TYPE[a.field]);
   const SPECIAL_GROWTH = {
     'CHODRACOTCHI': { field: 'Land', avoid: 'Sprout Young', connect: 'Connect your Pink Land shell with a Blue Water shell and a Purple Sky shell.' },
     'MERMARINTCHI': { field: 'Water', avoid: 'Float Young', connect: 'Connect your Blue Water shell with a Pink Land shell and a Purple Sky shell.' },
@@ -2392,6 +2397,7 @@ function start(data, palettes, sprites) {
               ${check('ice', '❄️ Ice', opts.ice)}
               ${check('tropics', '🌺 Tropics', opts.tropics)}
               ${check('cosmic', '🪐 Cosmic', opts.cosmic)}
+              ${check('newtama', '🌏 New Tama', opts.newtama)}
               ${check('og', '🍓 OG Planet', opts.og)}
             </div>
           </section>
